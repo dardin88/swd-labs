@@ -462,7 +462,7 @@ Now it's time to apply what you've learned to your course project!
 ### Step 5.2: Convert Test Cases to Benchmarks with JU2JMH
 
 1. Identify performance-critical test cases in your test suite
-2. Use JU2JMH to convert at these tests to benchmarks
+2. Use JU2JMH to convert these tests to benchmarks
 3. Review and refine the generated benchmarks
 
 ### Step 5.3: Configure Warm-up with AMBER
@@ -542,9 +542,9 @@ Create a report named `benchmarking.md` (maximum **5,000 characters**) in your p
 Before submitting your lab, ensure you have completed the following:
 
 - [ ] Added JMH dependencies to your `pom.xml`
-- [ ] Created at least three microbenchmarks for performance-critical methods
+- [ ] Created microbenchmarks for performance-critical methods
 - [ ] Configured warm-up, measurement, and fork parameters correctly
-- [ ] Used JU2JMH to convert at least two test cases to benchmarks
+- [ ] Used JU2JMH to convert test cases to benchmarks
 - [ ] Configured warm-up phases using AMBER
 - [ ] Ran benchmarks locally and analyzed results
 - [ ] Identified performance bottlenecks in your project
