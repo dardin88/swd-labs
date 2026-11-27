@@ -62,7 +62,7 @@ In this stage, you will complete interactive GitHub training modules and explore
 
 3. Observe how these features integrate seamlessly into the GitHub development workflow.
 
-### Step 2.2: Enabling GitHub Advanced Security
+### Step 2.2: Enabling GitHub Code Security Features
 
 For this lab, we will focus on the free features available for public repositories:
 
