@@ -289,7 +289,7 @@ mvn install:install-file -Dfile=libs/jmh-core-1.37-all.jar \
     -Dpackaging=jar
 ```
 
-4. Modify your `pom.xml` file to update the JMH dependencies you added in Step 2.1 to the AMBER-extended version (keep the `maven-compiler-plugin` and `maven-shade-plugin` configuration you added in Step 2.1, but make sure the annotation processor path points to JMH `1.37`):
+4. Modify your `pom.xml` file, adding the AMBER-extended dependencies and the build plugins (same configuration as Step 2.1, with the annotation processor path pointing to JMH `1.37`):
 
 ```xml
 <dependencies>
@@ -305,7 +305,50 @@ mvn install:install-file -Dfile=libs/jmh-core-1.37-all.jar \
         <scope>provided</scope>
     </dependency>
 </dependencies>
+
+<build>
+    <plugins>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-compiler-plugin</artifactId>
+            <version>3.8.1</version>
+            <configuration>
+                <annotationProcessorPaths>
+                    <path>
+                        <groupId>org.openjdk.jmh</groupId>
+                        <artifactId>jmh-generator-annprocess</artifactId>
+                        <version>1.37</version>
+                    </path>
+                </annotationProcessorPaths>
+            </configuration>
+        </plugin>
+
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-shade-plugin</artifactId>
+            <version>3.4.1</version>
+            <executions>
+                <execution>
+                    <phase>package</phase>
+                    <goals>
+                        <goal>shade</goal>
+                    </goals>
+                    <configuration>
+                        <createDependencyReducedPom>true</createDependencyReducedPom>
+                        <transformers>
+                            <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                <mainClass>org.openjdk.jmh.Main</mainClass>
+                            </transformer>
+                        </transformers>
+                    </configuration>
+                </execution>
+            </executions>
+        </plugin>
+    </plugins>
+</build>
 ```
+
+Then reload the Maven project and run `mvn clean install`.
 
 ### Step 4.2: Configure Warm-up Phases
 
@@ -317,7 +360,6 @@ package it.unisa.dardin88.sorrentomarina.benchmarks;
 import org.openjdk.jmh.annotations.*;
 import java.util.concurrent.TimeUnit;
 
-@Warmup(iterations = 5, time = 2, timeUnit = TimeUnit.SECONDS)
 @Measurement(iterations = 10, time = 3, timeUnit = TimeUnit.SECONDS)
 @Fork(3)
 @BenchmarkMode(Mode.AverageTime)
@@ -352,7 +394,7 @@ AMBER provides several configuration options through the `@DynamicHalt` annotati
 |--------|-------------|--------|
 | `model` | AI model for dynamic halt | `oscnn`, `fcn`, `rocket` |
 | `host` | Host for the JPT service (default: localhost) | String |
-| `port` | Port for the JPT service (default: 50001) | Integer |
+| `port` | Port for the JPT service (default: 5001) | String |
 
 The `@DynamicHalt` annotation can be used at both method-level and class-level.
 
@@ -371,26 +413,32 @@ git clone https://github.com/AntonioTrovato/AMBER.git
 cd AMBER/jpt_service
 ```
 
-2. Build and run the Docker service:
+2. Build the Docker image:
 ```bash
-docker-compose up -d
+docker build -t jpt-service .
 ```
 
-3. Verify the service is running:
+3. Run the Docker container:
+```bash
+docker run -p 5001:5001 jpt-service
+```
+
+4. Verify the service is running:
 ```bash
 docker ps
+curl http://localhost:5001/
 ```
 
-The service should be available at `localhost:50001` by default.
+The service should be available at `localhost:5001` by default and answer with `{"status": "Service is running"}`.
 
-You can run benchmarks with AMBER from the command line:
+You can run benchmarks with AMBER from the command line (AMBER connects to the JPT service at `localhost:5001` by default):
 ```bash
 java -jar target/your-project-1.0-SNAPSHOT.jar -hmodel "oscnn"
 ```
 
-with custom host and port:
+If you run the service on a different host or port, pass them explicitly:
 ```bash
-java -jar target/your-project-1.0-SNAPSHOT.jar -hmodel "oscnn" -host "localhost" -hport "50001"
+java -jar target/your-project-1.0-SNAPSHOT.jar -hmodel "oscnn" -host "new_host" -hport "new_port"
 ```
 
 For more options, run:
