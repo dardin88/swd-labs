@@ -71,18 +71,17 @@ Add the JMH dependencies to your `pom.xml` file (pin the versions — avoid `LAT
         <groupId>org.openjdk.jmh</groupId>
         <artifactId>jmh-core</artifactId>
         <version>1.37</version>
-        <scope>test</scope>
     </dependency>
     <dependency>
         <groupId>org.openjdk.jmh</groupId>
         <artifactId>jmh-generator-annprocess</artifactId>
         <version>1.37</version>
-        <scope>test</scope>
+        <scope>provided</scope>
     </dependency>
 </dependencies>
 ```
 
-Then add the following build plugins to your `pom.xml`. They are required to register the JMH annotation processor and to build the executable benchmarks JAR (`target/benchmarks.jar`) that you will run in Step 2.3:
+Then add the following build plugins to your `pom.xml`. They are required to register the JMH annotation processor and to build the executable benchmarks JAR (`target/your-project-1.0-SNAPSHOT.jar`) that you will run in Step 2.3:
 
 ```xml
 <build>
@@ -166,10 +165,10 @@ Execute the following Maven command to run your benchmark:
 ```bash
 # Run benchmarks
 mvn clean install
-java -jar target/benchmarks.jar
+java -jar target/your-project-1.0-SNAPSHOT.jar
 
 # Run specific benchmark
-java -jar target/benchmarks.jar MyFirstBenchmark
+java -jar target/your-project-1.0-SNAPSHOT.jar MyFirstBenchmark
 ```
 
 ### Step 2.4: Understand Benchmark Results
@@ -240,7 +239,7 @@ Use JU2JMH's CLI to convert the test case. You need to provide:
 
 **Example for your project:**
 ```bash
-./gradlew :converter:run --args="src/test/java build/classes/java/test src/jmh/java it.unisa.dardin88.sorrentomarina.models.MyTest"
+./gradlew :converter:run --args="src/test/java target/test-classes src/jmh/java it.unisa.dardin88.sorrentomarina.models.MyTest"
 ```
 
 ### Step 3.4: Review Converted Benchmarks
@@ -478,11 +477,11 @@ Now it's time to apply what you've learned to your course project!
 2. **Compare Implementations**: Benchmark different approaches to the same problem
 3. **Track Performance Changes**: Run benchmarks before and after code changes
 
-### Step 5.5: Integrate with CI/CD
+### Step 5.5: Integrate with CI/CD (Optional)
 
-**Important Note:** Microbenchmarks are computationally expensive and should typically be run locally on your development machine rather than in CI/CD pipelines. This ensures consistent hardware configurations and avoids unnecessary CI/CD costs.
+**Important Note:** Integrating benchmarks into CI/CD is **optional** — it is not required for this lab. Microbenchmarks are computationally expensive: each run forks multiple JVM processes and executes warm-up plus measurement iterations, which consumes significant CI/CD minutes and runs on shared, variable hardware that produces noisy results. For these reasons, benchmarks should typically be run locally on your development machine.
 
-However, if you want to run benchmarks in CI/CD for specific scenarios (e.g., performance regression detection), create a separate workflow file `.github/workflows/benchmarks.yml`:
+If you still want to run benchmarks in CI/CD for specific scenarios (e.g., performance regression detection), create a separate workflow file `.github/workflows/benchmarks.yml`:
 
 ```yaml
 name: Microbenchmarks
@@ -516,7 +515,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: benchmark-results
-          path: target/jmh-results/
+          path: target/jmh-results.txt
 ```
 
 **Recommendation:** Run benchmarks locally using:
