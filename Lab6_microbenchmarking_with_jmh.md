@@ -457,7 +457,7 @@ Now it's time to apply what you've learned to your course project!
 
 1. Add JMH dependencies to your `pom.xml`
 2. Create a `benchmarks` package in your project
-3. Write at least **three** microbenchmarks for performance-critical methods
+3. Write microbenchmarks for performance-critical methods
 
 ### Step 5.2: Convert Test Cases to Benchmarks with JU2JMH
 
