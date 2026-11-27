@@ -462,7 +462,7 @@ Now it's time to apply what you've learned to your course project!
 ### Step 5.2: Convert Test Cases to Benchmarks with JU2JMH
 
 1. Identify performance-critical test cases in your test suite
-2. Use JU2JMH to convert at least **two** of these tests to benchmarks
+2. Use JU2JMH to convert at these tests to benchmarks
 3. Review and refine the generated benchmarks
 
 ### Step 5.3: Configure Warm-up with AMBER
