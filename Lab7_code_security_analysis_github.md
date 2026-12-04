@@ -68,14 +68,14 @@ For this lab, we will focus on the free features available for public repositori
 
 1. **Enable Code Scanning:**
    - Go to your repository settings
-   - Navigate to **Code and automation** > **Code security and analysis**
-   - Enable **Code scanning**
+   - Navigate to **Advanced Security** > **Code Security**
+   - Enable **CodeQL Analysis**
 
 2. **Enable Secret Scanning:**
-   - In the same settings section, enable **Secret scanning**
+   - In the same settings section, enable **Push Protection** under **Secret Protection**
 
 3. **Enable Dependabot:**
-   - Go to **Code and automation** > **Dependabot**
+   - Go to **Advanced Security** > **Dependabot**
    - Enable **Dependabot alerts** and **Dependabot security updates**
 
 ---
